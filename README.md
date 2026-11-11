@@ -56,18 +56,6 @@ Operating 100% locally on your machine, it communicates directly with court port
 
 ---
 
-## 📥 Tracking Downloads
-
-The download badge at the top of this repository automatically queries the GitHub Releases API via Shields.io:
-
-```markdown
-[![Total Downloads](https://img.shields.io/github/downloads/QWARDZ/BPM-Court-Scanner/total?style=flat-square&logo=github&label=Downloads&color=4ade80)](https://github.com/QWARDZ/BPM-Court-Scanner/releases)
-```
-
-Every time a user downloads `BPM_Court_Scanner.exe` from the [Web Portal](https://qwardz.github.io/BPM-Court-Scanner/) or GitHub Releases, the count increments automatically in real-time.
-
----
-
 ## 👨‍💻 Developer & Attribution
 
 * **Architect & Developer:** John Edward Bearneza
