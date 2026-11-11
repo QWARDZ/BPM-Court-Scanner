@@ -1,8 +1,8 @@
 {
   "service_online": true,
-  "latest_version": "2.0.0",
+  "latest_version": "2.1.0",
   "min_supported_version": "2.0.0",
   "release_url": "https://github.com/QWARDZ/BPM-Court-Scanner/releases/latest/download/BPM_Court_Scanner.exe",
-  "notice": "",
+  "notice": "Version 2.1.0 released with New York load controls and 10-year Kentucky history.",
   "system_message": "Service is currently undergoing scheduled maintenance. Please contact the administrator (John Edward Bearneza)."
 }
