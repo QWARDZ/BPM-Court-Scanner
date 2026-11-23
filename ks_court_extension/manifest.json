@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Kansas Court Helper",
+  "version": "1.0",
+  "description": "Automated Docket Scanner & Checklist for Kansas Court Portal",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://casesearch.kscourts.gov/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
