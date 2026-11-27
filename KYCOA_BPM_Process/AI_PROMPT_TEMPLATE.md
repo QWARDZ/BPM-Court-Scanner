@@ -27,10 +27,10 @@ Strictly follow these Standard Operating Procedure (SOP) rules:
    - Minor victims are permitted ONLY if abbreviated to initials (e.g., M.J.H., R.M., C.W.).
    - Full names of minor victims in child sexual abuse, rape, sodomy, or juvenile custody / termination of parental rights (TPR) proceedings must be strictly EXCLUDED.
 
-3. HUMAN-LIKE NAMING CONVENTIONS:
+3. OFFICIAL BPM NAMING CONVENTIONS:
    - Files in INCLUDED/ must retain their clean, original filename: KYCOA_[Docket]_[BriefType].pdf (NO tags, NO suffixes).
-   - Files in EXCLUDED/ must uniformly use the suffix: _Exclude.pdf (e.g., KYCOA_2024-CA-0160_AppellantBrief1_Exclude.pdf).
-   - Do NOT use robotic or lengthy AI tags (e.g., avoid _Duplicate_Exclude, _ChildSexualAbuse_Exclude).
+   - Confirmed Lexis Advance duplicates in EXCLUDED/ ONLY use the suffix: _DupLA.pdf (e.g., KYCOA_2024-CA-0160_AppellantBrief1_DupLA.pdf).
+   - Files in EXCLUDED/ for any other reason (minor privacy, juvenile, handwritten, non-substantive, internal duplicate) must retain their clean original *.pdf filename (NO _Exclude or _DupLA suffix).
 
 4. ADOBE ACROBAT YELLOW STICKY NOTES:
    - In EXCLUDED/ only: Inject a standard yellow Adobe Acrobat sticky note annotation (Comment icon) at the top-right of Page 1 (Cover Page).
@@ -43,6 +43,15 @@ Strictly follow these Standard Operating Procedure (SOP) rules:
 5. PACKAGING:
    - Flat directory structure: Do NOT create date subfolders inside INCLUDED/ or EXCLUDED/.
    - All included briefs must be directly inside INCLUDED/, and all excluded briefs directly inside EXCLUDED/.
+
+6. SENSITIVE APPENDIX DELETIONS (Page-Deletion Policy):
+   - Medical records, bank/financial details, unredacted SSNs, and competitor legal research printouts (Westlaw, Casetext, Wolters Kluwer) in the appendix do NOT make the brief EXCLUDED.
+   - The brief remains collectible; only those offending appendix pages are flagged for deletion.
+   - Flagged briefs must be collated into formal `FOR_DELETION/` with a neutral, formal `pages_for_deletion_list.txt` documenting filename, exact page ranges, page count, and concise factual reason (zero personal names or informal phrases).
+
+7. READABILITY & PHYSICAL INTEGRITY (Human-Like Inspection):
+   - Corrupted, zero-page, 100% blank, or solid black scan PDFs -> EXCLUDED (original .pdf filename + sticky note).
+   - Scanned image-only PDFs (no text layer) or blurry/low-contrast files cannot be auto-verified -> place in NEEDS_REVIEW/ with `needs_review_list.txt` for manual human evaluation.
 
 Please run the audit, organize the files, inject the Page 1 sticky notes using PyMuPDF, and provide a clear summary table of the final counts.
 ```
@@ -81,8 +90,8 @@ Do not modify or annotate any files in the INCLUDED folder.
 | Scenario | Destination Folder | Filename Convention | Page 1 Sticky Note Required? |
 |---|---|---|---|
 | **0 Results on Lexis Advance** | `INCLUDED/` | `KYCOA_[Docket]_[Type].pdf` | ❌ None (Untouched original) |
-| **Already on Lexis Advance** | `EXCLUDED/` | `KYCOA_[Docket]_[Type]_Exclude.pdf` | ✅ `"Exclude: Duplicate on Lexis Advance"` |
-| **Minor with Full Name (Sex Crime / Abuse)** | `EXCLUDED/` | `KYCOA_[Docket]_[Type]_Exclude.pdf` | ✅ `"Exclude: Sexual offense involving minor"` |
+| **Already on Lexis Advance** | `EXCLUDED/` | `KYCOA_[Docket]_[Type]_DupLA.pdf` | ✅ `"Exclude: Duplicate on Lexis Advance"` |
+| **Minor with Full Name (Sex Crime / Abuse)** | `EXCLUDED/` | `KYCOA_[Docket]_[Type].pdf` | ✅ `"Exclude: Sexual offense involving minor"` |
 | **Minor with Initials Only (e.g., M.J.H.)** | `INCLUDED/` | `KYCOA_[Docket]_[Type].pdf` | ❌ None (Untouched original) |
 | **Adult Victim Named** | `INCLUDED/` | `KYCOA_[Docket]_[Type].pdf` | ❌ None (Untouched original) |
-| **Juvenile Custody / Termination of Rights** | `EXCLUDED/` | `KYCOA_[Docket]_[Type]_Exclude.pdf` | ✅ `"Exclude: Juvenile custody / parental rights proceeding"` |
+| **Juvenile Custody / Termination of Rights** | `EXCLUDED/` | `KYCOA_[Docket]_[Type].pdf` | ✅ `"Exclude: Juvenile custody / parental rights proceeding"` |

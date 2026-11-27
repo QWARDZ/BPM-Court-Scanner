@@ -6,7 +6,7 @@ import tkinter as tk
 import unittest
 from types import SimpleNamespace
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[1] / "BPM_Court_Scanner_App"
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 

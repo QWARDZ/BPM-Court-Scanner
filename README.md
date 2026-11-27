@@ -56,6 +56,21 @@ Operating 100% locally on your machine, it communicates directly with court port
 
 ---
 
+## 📁 Workspace Tools & Folder Structure
+
+Each tool in this repository is isolated inside its own folder:
+
+| Folder | Purpose |
+| :--- | :--- |
+| **`BPM_Court_Scanner_App/`** | Desktop GUI Scraper (`BPM_Court_Scanner.exe`, `Run_BPM_Scanner.bat`, NY & KY scanners, dashboard, PyInstaller build scripts, `BPM_Data/`). |
+| **`KYCOA_BPM_Process/`** | Kentucky Court of Appeals batch process, live Lexis Advance Chrome CDP duplicate checker, Acrobat yellow sticky note stamper, and AI prompt templates (`Run_Sorter.bat`). |
+| **`bookmarklets/`** | Browser bookmarklets for Kansas Appellate Courts (`KS_HELPER_BOOKMARKLET.txt`) and Lexis RTF docket extraction (`LEXIS_EXTRACTOR_BOOKMARKLET.txt`). |
+| **`ks_court_extension/`** | Chrome extension for Kansas Appellate Courts Public Portal (`manifest.json`, `content.js`). |
+| **`website_deploy/`** | GitHub Pages portal assets and release download counter (`Check_Downloads.bat`). |
+| **`tests/`** | Automated unit test suite (`python -m unittest discover tests`). |
+
+---
+
 ## 👨‍💻 Developer & Attribution
 
 * **Architect & Developer:** John Edward Bearneza

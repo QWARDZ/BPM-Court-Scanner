@@ -51,30 +51,41 @@ if not exist "%TARGET%" (
     exit /b 1
 )
 
+:: 4. Intern Name (used for "<Name> - With pages for deletion" folder)
+echo.
+set "INTERN_NAME=Edward"
+set /p "INTERN_NAME=Enter your name for team folder [default: Edward]: "
+if "%INTERN_NAME%"=="" set "INTERN_NAME=Edward"
+
 echo.
 echo [*] Target Folder: "%TARGET%"
+echo [*] Intern Name  : "%INTERN_NAME%"
 echo.
 echo Choose mode:
-echo [1] Standard Mode (Audit text, Rename _Exclude.pdf, Inject Yellow Sticky Notes)
-echo [2] Live Lexis Mode (Connects to open Chrome with Lexis on port 9222)
-echo [3] Dry Run (Preview only, no file moves)
+echo [1] Standard Mode (Audit, Quality/Readability Check, Hold pages for team leads)
+echo [2] Auto-Delete Pages Mode (Automatically cleans Medical/Bank/Westlaw appendix pages)
+echo [3] Live Lexis Mode (Connects to open Chrome with Lexis on port 9222)
+echo [4] Dry Run (Preview only, no file moves)
 echo.
-set /p "MODE_CHOICE=Select option [1, 2, or 3, default is 1]: "
+set /p "MODE_CHOICE=Select option [1, 2, 3, or 4, default is 1]: "
 
 if "%MODE_CHOICE%"=="2" (
-    echo [*] Running with live Chrome CDP Lexis validation...
-    python kycoa_bpm_sorter.py "%TARGET%" --cdp
+    echo [*] Running with Auto-Delete Pages enabled...
+    python kycoa_bpm_sorter.py "%TARGET%" --intern-name "%INTERN_NAME%" --auto-delete-pages
 ) else if "%MODE_CHOICE%"=="3" (
+    echo [*] Running with live Chrome CDP Lexis validation...
+    python kycoa_bpm_sorter.py "%TARGET%" --intern-name "%INTERN_NAME%" --cdp
+) else if "%MODE_CHOICE%"=="4" (
     echo [*] Running in Dry Run mode...
-    python kycoa_bpm_sorter.py "%TARGET%" --dry-run
+    python kycoa_bpm_sorter.py "%TARGET%" --intern-name "%INTERN_NAME%" --dry-run
 ) else (
     echo [*] Running standard audit and sorting...
-    python kycoa_bpm_sorter.py "%TARGET%"
+    python kycoa_bpm_sorter.py "%TARGET%" --intern-name "%INTERN_NAME%"
 )
 
 echo.
 echo =====================================================================
-echo    Processing finished! Check INCLUDED and EXCLUDED folders.
+echo    Processing finished! Check INCLUDED, EXCLUDED, and review folders.
 echo =====================================================================
 echo.
 pause

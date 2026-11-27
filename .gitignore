@@ -20,6 +20,7 @@ dist/
 downloads/
 output/
 BPM_Data/intern_config.json
+BPM_Court_Scanner_App/BPM_Data/intern_config.json
 *.log
 debug_page.html
 
