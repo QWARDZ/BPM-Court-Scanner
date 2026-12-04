@@ -1,0 +1,8 @@
+{
+  "service_online": true,
+  "latest_version": "2.2.1",
+  "min_supported_version": "2.2.1",
+  "release_url": "https://github.com/QWARDZ/BPM-Court-Scanner/releases/latest/download/BPM_Court_Scanner.exe",
+  "notice": "Version 2.2.1 released: Added 1-click Needs Review Approve/Exclude triage, clickable summary filter cards, tighter body address screening, and periodic remote status sync.",
+  "system_message": "Service is currently undergoing scheduled maintenance. Please contact the administrator (John Edward Bearneza)."
+}
