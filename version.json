@@ -1,8 +1,16 @@
 {
   "service_online": true,
-  "latest_version": "2.2.1",
-  "min_supported_version": "2.2.0",
+  "latest_version": "2.2.2",
+  "min_supported_version": "2.2.2",
   "release_url": "https://github.com/QWARDZ/BPM-Court-Scanner/releases/latest/download/BPM_Court_Scanner.exe",
-  "notice": "Version 2.2.1 released: Added 1-click Needs Review Approve/Exclude triage, clickable summary filter cards, tighter body address screening, and periodic remote status sync.",
+  "notice": "Version 2.2.2 released: Live Activity & Progress Bar, Zero-Hang Large Batch Engine, Built-in Quick Review page previewer & 1-click page deleter, Interactive Batch Audit Report (In-App + HTML/CSV), Scanned Westlaw/VitalLaw detection, and Auto-Rename for misnamed briefs.",
+  "changelog": [
+    "Live Activity & Progress Bar + Zero-Hang Engine (animated spinner, MM:SS timer, 0–100% bar, nimble 36-page OCR waves & instant Stop)",
+    "Built-in Quick Review & In-App Page Deleter ([A] Approve, [D] Delete Page, [E] Exclude — no Acrobat needed)",
+    "Interactive Batch Audit Report: In-App explanation panel + Dark-Mode HTML report with 1-click Excel (.CSV) export",
+    "Auto-Repair Misnamed Filenames & Cross-Appeal Fix using inside-PDF headings, body sections & signature blocks",
+    "Scanned Westlaw & VitalLaw/Wolters Kluwer appendix printout detection + multi-line Clerk stamp OCR",
+    "Automatic retry on temporary Wi-Fi / VPN drops (ERR_NETWORK_CHANGED) + 14-day rotating Diagnostic Logs"
+  ],
   "system_message": "Service is currently undergoing scheduled maintenance. Please contact the administrator (John Edward Bearneza)."
 }
