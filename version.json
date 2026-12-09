@@ -1,0 +1,16 @@
+{
+  "service_online": true,
+  "latest_version": "2.3.1",
+  "min_supported_version": "2.3.1",
+  "release_url": "https://github.com/QWARDZ/BPM-Court-Scanner/releases/latest/download/BPM_Court_Scanner.exe",
+  "notice": "Version 2.3.1 released: Startup Greenlet/Defender Stability Hotfix, Ohio 2nd District (OHCOA) Brief Collector & Official Excel Tracker, Centralized Collected Hub, Offline BPM_AI Classifier, and 15x Faster Scanned OCR.",
+  "changelog": [
+    "Startup Stability Hotfix (v2.3.1): Eliminated 'No module named greenlet._greenlet' startup crash on Windows Defender / Downloads launches via lazy Playwright loading and resilient PEP-451 C-extension recovery",
+    "Ohio 2nd District (OHCOA) Brief Collector & Excel Tracker: Supreme Court Opinion harvester, 4-county Case No. converter (Champaign, Clark, Darke CourtVIEW & Montgomery PRO v3), persistent Chrome (:9222) Brief-Only PDF downloader (OHCoa_<Case#>_<BriefType>.pdf), and styled .xlsx tracker with colored county subtotal bars",
+    "Centralized Collected Hub & Clean Upload Exporter: Manage all downloaded court batches in one view with live processed status, 1-click Auto-Process handoff, and 'Export Clean Upload Folder' (INCLUDED/ + EXCLUDED/ only)",
+    "Dedicated BPM_AI Engine & AI_REVIEW/ Scan Folder (<1ms, 100% offline): Routes AI-flagged Graphic Description (-grapdes), Juvenile, and Non-BPM filings into AI_REVIEW/ with dedicated AI Review filter card & 1-click Quick Review triage",
+    "Multi-State Precision & Adaptive Responsive UI: Eliminated false body-address exclusions on Tables of Authorities & Law-Firm margins; preserved Lexis 'End of Document' & Appendix Index pages; responsive flow toolbars for smaller laptop windows",
+    "15x Faster Deadlock-Free WinRT OCR + Built-in Quick Review ([A] Approve, [D] Delete Page, [E] Exclude) + Auto-Retry on Wi-Fi / VPN drops"
+  ],
+  "system_message": "Service is currently undergoing scheduled maintenance. Please contact the administrator (John Edward Bearneza)."
+}
