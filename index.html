@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPM Court Scanner — Appellate Docket &amp; Brief Automation Suite</title>
+  <meta name="description" content="Enterprise desktop automation for appellate court brief collection, Lexis Advance duplicate citation verification, appendix sanitization, and SharePoint packaging.">
+  <link rel="icon" type="image/png" href="app_icon.png">
+  <link rel="shortcut icon" href="app_icon.ico">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#2563eb',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: hidden;
+      background-color: #060911;
+      color: #f8fafc;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { max-width: 100%; height: auto; display: block; }
+
+    /* Subtle architectural grid + sapphire ambient light matching app_icon.png */
+    .hero-backdrop {
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% -5%, rgba(14, 165, 233, 0.16), rgba(37, 99, 235, 0.06) 55%, transparent 80%),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+    .surface-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(10, 15, 28, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -24px rgba(0, 0, 0, 0.75);
+    }
+    .surface-card-hover {
+      transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .surface-card-hover:hover {
+      border-color: rgba(56, 189, 248, 0.32);
+      transform: translateY(-2px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.25) inset, 0 12px 28px -8px rgba(37, 99, 235, 0.55);
+      transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.3) inset, 0 16px 34px -8px rgba(14, 165, 233, 0.6);
+    }
+    .headline-gradient {
+      background: linear-gradient(180deg, #ffffff 15%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .accent-gradient {
+      background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 45%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .fluid-h1 {
+      font-size: clamp(2.15rem, 4.2vw + 0.75rem, 3.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .fluid-h2 {
+      font-size: clamp(1.5rem, 2.4vw + 0.5rem, 2.25rem);
+      line-height: 1.16;
+      letter-spacing: -0.022em;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #090d16; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col font-sans selection:bg-sky-500/25 selection:text-sky-200">
+
+  <!-- Top Navigation Header (Uses exact desktop app_icon.png) -->
+  <header class="w-full border-b border-white/[0.07] bg-[#060911]/85 backdrop-blur-xl sticky top-0 z-50">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 min-w-0 group">
+        <img src="app_icon.png" alt="BPM Court Scanner Icon" class="w-9 h-9 rounded-[10px] shadow-md shadow-blue-950/60 flex-shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="font-display font-bold text-[16px] sm:text-[17px] text-white tracking-tight truncate">BPM Court Scanner</span>
+          <span class="px-2 py-0.5 text-[11px] font-mono font-medium rounded-md bg-sky-500/10 text-sky-300 border border-sky-400/20 flex-shrink-0">v2.3.2</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-slate-400">
+        <a href="#overview" class="hover:text-white transition-colors">Overview</a>
+        <a href="#guide" class="hover:text-white transition-colors">Workflow Guide</a>
+        <a href="#pdf-guides" class="hover:text-white transition-colors">Reference PDFs</a>
+        <a href="#standards" class="hover:text-white transition-colors">Audit Standards</a>
+        <a href="#rtf-tool" class="hover:text-white transition-colors">RTF Parser</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <a href="https://github.com/QWARDZ/BPM-Court-Scanner/releases/latest/download/BPM_Court_Scanner.exe"
+           class="btn-primary inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-lg text-white font-semibold text-xs sm:text-[13px]">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Download for Windows</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <section id="overview" class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 hero-backdrop border-b border-white/[0.06]">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+
+        <!-- Release Badge -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-white/[0.09] text-slate-300 text-xs font-medium mb-8 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span>Release v2.3.2</span>
+          <span class="text-slate-600">|</span>
+          <span class="text-sky-300">50-State Auto-Processor &amp; Lexis Citation Sync</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display font-extrabold fluid-h1 max-w-4xl mx-auto mb-6">
+          <span class="headline-gradient">Appellate Brief Collection &amp;</span><br>
+          <span class="accent-gradient">Automated BPM Compliance</span>
+        </h1>
+
+        <!-- Calm, authoritative subtitle (zero rainbow clutter) -->
+        <p class="text-sm sm:text-base lg:text-[17px] text-slate-400 max-w-2xl mx-auto leading-[1.65] mb-10 font-normal">
+          A self-contained Windows desktop suite built for appellate editorial operations. Collect briefs from Ohio 2nd District, Kentucky C-Track, and NY NYSCEF, manage batches in the Collected Hub, verify live Lexis Advance citations, clean restricted appendix pages, and generate audit-ready folders locally on your workstation.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-6">
+          <a href="https://github.com/QWARDZ/BPM-Court-Scanner/releases/latest/download/BPM_Court_Scanner.exe"
+             class="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] rounded-xl text-white font-semibold text-sm sm:text-[15px]">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download Windows Executable (.exe)</span>
+          </a>
+          <a href="#guide"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl bg-slate-900/90 hover:bg-slate-800/90 text-slate-200 font-medium text-sm sm:text-[15px] border border-white/[0.09] transition-colors">
+            <i data-lucide="book-open" class="w-4 h-4 text-sky-400"></i>
+            <span>Read Team Guide</span>
+          </a>
+        </div>
+
+        <p class="text-xs text-slate-500 mb-16">
+          Windows 10 / 11 (64-bit) &nbsp;·&nbsp; 70.3 MB Portable Build &nbsp;·&nbsp; Existing installations update automatically on launch
+        </p>
+
+        <!-- Unified Architectural Specification Strip (Monochrome + Subtle Sky Accent) -->
+        <div class="max-w-5xl mx-auto surface-card rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.07] text-left">
+          <div class="p-6 min-w-0">
+            <div class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-1.5">Coverage</div>
+            <div class="font-display font-bold text-lg text-white">All 50 US Courts</div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Native collectors for OH, KY &amp; NY plus Collected Hub &amp; universal 50-state batch processing.</p>
+          </div>
+          <div class="p-6 min-w-0">
+            <div class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-1.5">Verification</div>
+            <div class="font-display font-bold text-lg text-white">Lexis Citation Sync</div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Matches live <span class="font-mono text-slate-300">BRIEFS LEXIS</span> reporter citations with 1-to-1 co-party precision.</p>
+          </div>
+          <div class="p-6 min-w-0">
+            <div class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-1.5">Sanitization</div>
+            <div class="font-display font-bold text-lg text-white">Appendix Cleaner</div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Removes Westlaw printouts, multi-page clinical charts, and unredacted PII.</p>
+          </div>
+          <div class="p-6 min-w-0">
+            <div class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-1.5">Architecture</div>
+            <div class="font-display font-bold text-lg text-white">100% Local Privacy</div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Runs directly on your PC and personal Lexis session with zero cloud uploads.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authentic Windows 11 Desktop Interface Preview -->
+    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="rounded-2xl p-[1px] bg-gradient-to-b from-sky-400/25 via-white/[0.08] to-white/[0.03] shadow-2xl">
+        <div class="rounded-2xl overflow-hidden bg-[#0b0f17]">
+          <!-- Authentic Windows 11 Window Title Bar with real app_icon.png -->
+          <div class="h-11 bg-[#080b12] border-b border-white/[0.07] pl-4 pr-2 flex items-center justify-between select-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="app_icon.png" alt="" class="w-4 h-4 rounded-[4px] flex-shrink-0">
+              <span class="text-xs font-medium text-slate-300 truncate">BPM Court Scanner</span>
+              <span class="hidden sm:inline-block text-[11px] font-mono text-slate-500">— v2.3.2</span>
+            </div>
+
+            <!-- Workspace Mode Switcher -->
+            <div class="hidden md:flex items-center gap-1 bg-slate-900/90 p-1 rounded-lg border border-white/[0.06] text-[11px] font-medium">
+              <span class="px-2.5 py-1 rounded text-slate-400">Collect Briefs (OH · KY · NY)</span>
+              <span class="px-2.5 py-1 rounded text-slate-400">Collected Hub</span>
+              <span class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-400/25 font-semibold">BPM Auto-Process</span>
+            </div>
+
+            <!-- Windows 11 Caption Controls -->
+            <div class="flex items-center text-slate-500">
+              <span class="w-9 h-8 flex items-center justify-center hover:bg-white/5 rounded"><i data-lucide="minus" class="w-3.5 h-3.5"></i></span>
+              <span class="w-9 h-8 flex items-center justify-center hover:bg-white/5 rounded"><i data-lucide="square" class="w-3 h-3"></i></span>
+              <span class="w-9 h-8 flex items-center justify-center hover:bg-rose-500/20 rounded"><i data-lucide="x" class="w-3.5 h-3.5"></i></span>
+            </div>
+          </div>
+
+          <!-- Simulated Desktop Workspace -->
+          <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Configuration Column -->
+            <div class="lg:col-span-5 space-y-3.5 min-w-0">
+              <div class="p-4 rounded-xl bg-[#0f1522] border border-white/[0.06] space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-slate-200">1. Batch &amp; Output Folders</span>
+                  <span class="text-[11px] font-mono text-sky-400">Safe Copy Mode</span>
+                </div>
+                <div class="px-3 py-2 rounded-lg bg-[#070a11] border border-white/[0.06] font-mono text-[11px] text-slate-300 truncate">
+                  C:\BPM_Data\downloads\Kentucky\KYCOA_JULY_2024
+                </div>
+                <div class="text-[11px] text-slate-400">Output: <span class="font-mono text-slate-300">KYCOA_JULY_2024_PROCESSED\</span></div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#0f1522] border border-white/[0.06] space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-slate-200">2. Lexis Advance Session</span>
+                  <span class="text-[11px] font-mono text-slate-500">CDP :9222</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-medium text-emerald-400">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span>Connected &amp; Signed In (advance.lexis.com)</span>
+                </div>
+                <div class="flex gap-2 pt-0.5">
+                  <span class="px-3 py-1.5 rounded-md bg-sky-500/15 border border-sky-400/25 text-sky-300 text-[11px] font-medium">1. Open Lexis Browser</span>
+                  <span class="px-3 py-1.5 rounded-md bg-slate-800/80 border border-white/[0.06] text-slate-300 text-[11px]">2. Check Status</span>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#0f1522] border border-white/[0.06] space-y-2 text-[11px] text-slate-300">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-semibold text-slate-200">3. Compliance Rules</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-800 font-mono text-[10px] text-slate-300">Court: AUTO</span>
+                </div>
+                <div class="flex items-center gap-2"><i data-lucide="check-square" class="w-3.5 h-3.5 text-sky-400 flex-shrink-0"></i><span>Auto-clean sensitive appendix pages into INCLUDED/</span></div>
+                <div class="flex items-center gap-2"><i data-lucide="check-square" class="w-3.5 h-3.5 text-sky-400 flex-shrink-0"></i><span>Upload-Ready Clean Mode (INCLUDED + EXCLUDED)</span></div>
+                <div class="flex items-center gap-2"><i data-lucide="check-square" class="w-3.5 h-3.5 text-sky-400 flex-shrink-0"></i><span>Run 10-Point SharePoint Readiness Check</span></div>
+              </div>
+            </div>
+
+            <!-- Right Audit Ledger Column -->
+            <div class="lg:col-span-7 space-y-4 min-w-0 flex flex-col justify-between">
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                <div class="p-3 rounded-xl bg-[#0f1522] border border-white/[0.06]">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-500">Included</div>
+                  <div class="font-mono font-semibold text-base text-white mt-0.5">18</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[#0f1522] border border-white/[0.06]">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-500">DupLA</div>
+                  <div class="font-mono font-semibold text-base text-white mt-0.5">293</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[#0f1522] border border-white/[0.06]">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-500">Excluded</div>
+                  <div class="font-mono font-semibold text-base text-white mt-0.5">6</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[#0f1522] border border-white/[0.06]">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-500">Cleaned</div>
+                  <div class="font-mono font-semibold text-base text-white mt-0.5">11 pg</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[#0f1522] border border-white/[0.06]">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-500">Stickies</div>
+                  <div class="font-mono font-semibold text-base text-white mt-0.5">2</div>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/25">
+                  <div class="text-[10px] uppercase tracking-wider text-emerald-300/80">Status</div>
+                  <div class="font-mono font-semibold text-sm text-emerald-400 mt-1">READY</div>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-[#070a11] border border-white/[0.06] overflow-x-auto custom-scrollbar">
+                <table class="w-full text-left text-[11px] font-mono min-w-[540px]">
+                  <thead class="bg-[#0d121d] text-slate-400 border-b border-white/[0.06]">
+                    <tr>
+                      <th class="py-2.5 px-3.5 font-medium">Classification</th>
+                      <th class="py-2.5 px-3.5 font-medium">Output Filename</th>
+                      <th class="py-2.5 px-3.5 font-medium">Verification Trail</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-white/[0.04] text-slate-300">
+                    <tr>
+                      <td class="py-2.5 px-3.5"><span class="inline-flex items-center gap-1.5 text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>INCLUDED</span></td>
+                      <td class="py-2.5 px-3.5">KYCOA_2024-CA-0163_AppellantBrief.pdf</td>
+                      <td class="py-2.5 px-3.5 text-slate-400">Removed pp. 43-48 (Westlaw) · Added -MR note</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3.5"><span class="inline-flex items-center gap-1.5 text-sky-400"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>DUP-LA</span></td>
+                      <td class="py-2.5 px-3.5">KYCOA_2024-CA-0530_AppelleeBrief1_DupLA - ...pdf</td>
+                      <td class="py-2.5 px-3.5 text-slate-400">2024 KY APP. CT. BRIEFS LEXIS 1077</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3.5"><span class="inline-flex items-center gap-1.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>EXCLUDED</span></td>
+                      <td class="py-2.5 px-3.5">KYCOA_2024-CA-0352_AmicusBrief_Exclude - ...pdf</td>
+                      <td class="py-2.5 px-3.5 text-slate-400">Consolidated appeal duplicate (2024-CA-0287)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3.5"><span class="inline-flex items-center gap-1.5 text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>INCLUDED</span></td>
+                      <td class="py-2.5 px-3.5">KYCOA_2024-CA-0017_AppelleeBrief.pdf</td>
+                      <td class="py-2.5 px-3.5 text-slate-400">Verified clean collectible brief</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 4-Tab Operational Guide -->
+    <section id="guide" class="py-20 border-t border-white/[0.06] bg-[#080c16]/60">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <div class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">Standard Operating Procedure</div>
+          <h2 class="font-display font-bold fluid-h2 text-white mb-3">Team Workflow Guide</h2>
+          <p class="text-slate-400 text-sm sm:text-[15px] leading-relaxed">
+            Select a workflow module below for step-by-step instructions from batch selection through SharePoint tracking and OSD submission.
+          </p>
+        </div>
+
+        <!-- Clean Segmented Tab Control -->
+        <div class="inline-grid grid-cols-2 lg:grid-cols-4 gap-1.5 p-1.5 rounded-xl bg-slate-900/90 border border-white/[0.07] mb-10 w-full max-w-4xl">
+          <button onclick="switchGuide('proc')" id="btnTabProc" class="px-4 py-2.5 min-h-[42px] rounded-lg font-medium text-xs sm:text-[13px] bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-sm flex items-center justify-center gap-2 transition-all">
+            <i data-lucide="cpu" class="w-4 h-4"></i>
+            <span>1. Auto-Process Batch</span>
+          </button>
+          <button onclick="switchGuide('post')" id="btnTabPost" class="px-4 py-2.5 min-h-[42px] rounded-lg font-medium text-xs sm:text-[13px] text-slate-400 hover:text-white flex items-center justify-center gap-2 transition-all">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+            <span>2. Post-Process SOP</span>
+          </button>
+          <button onclick="switchGuide('ky')" id="btnTabKy" class="px-4 py-2.5 min-h-[42px] rounded-lg font-medium text-xs sm:text-[13px] text-slate-400 hover:text-white flex items-center justify-center gap-2 transition-all">
+            <i data-lucide="folder-search" class="w-4 h-4"></i>
+            <span>3. Kentucky C-Track</span>
+          </button>
+          <button onclick="switchGuide('ny')" id="btnTabNy" class="px-4 py-2.5 min-h-[42px] rounded-lg font-medium text-xs sm:text-[13px] text-slate-400 hover:text-white flex items-center justify-center gap-2 transition-all">
+            <i data-lucide="landmark" class="w-4 h-4"></i>
+            <span>4. New York AD2</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Auto-Process -->
+        <div id="contentProc" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 01</div>
+            <h3 class="font-display font-bold text-base text-white">Select Batch Folder</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Open the <strong class="text-slate-200">BPM Auto-Process</strong> tab and choose any downloaded batch folder via <strong>Browse...</strong>. Nested subfolders are flattened automatically, and <strong>Safe Copy</strong> mode keeps your raw files untouched.
+            </p>
+          </div>
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 02</div>
+            <h3 class="font-display font-bold text-base text-white">Connect Lexis Browser</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Click <strong class="text-slate-200">1. Open Lexis Browser</strong> to launch the dedicated scanner Chrome window. Sign in to <span class="font-mono text-slate-300">advance.lexis.com</span> and leave that window open (minimized is fine) until the indicator turns green.
+            </p>
+          </div>
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 03</div>
+            <h3 class="font-display font-bold text-base text-white">Run Automated Audit</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Click <strong class="text-slate-200">Run Auto-Process</strong>. If your team lead requires a separate <span class="font-mono text-slate-300">FOR_DELETION/</span> folder with a page list instead of direct page removal, uncheck the first option prior to running.
+            </p>
+          </div>
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 04</div>
+            <h3 class="font-display font-bold text-base text-white">Clear Review Queue</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              If any uncertain file (illegible scan or missing date) is placed in <span class="font-mono text-slate-300">NEEDS_REVIEW/</span>, double-click the row to inspect, move it to <span class="font-mono text-slate-300">INCLUDED/</span> or <span class="font-mono text-slate-300">EXCLUDED/</span>, and click <strong>Verify Folder</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 2: Post-Process SOP -->
+        <div id="contentPost" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 hidden">
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 01</div>
+            <h3 class="font-display font-bold text-base text-white">Duplicate Checker Excel</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Open the shared <strong>BPM – Duplicate Checking</strong> workbook for your state's initial. Enter Date + Name and paste your <span class="font-mono text-slate-300">INCLUDED</span> filenames. Move any red-highlighted duplicate to <span class="font-mono text-slate-300">EXCLUDED</span> with <span class="font-mono text-slate-300">dupindupcheckingexcel</span>.
+            </p>
+          </div>
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 02</div>
+            <h3 class="font-display font-bold text-base text-white">SharePoint BPM Tracker</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Record two entries (Week Ending = Saturday): first log <strong>Collection</strong> (Total Documents Received, 0 Processed/Discarded), then log <strong>Court Processing</strong> (Processed = Included count, Discarded = Excluded count).
+            </p>
+          </div>
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 03</div>
+            <h3 class="font-display font-bold text-base text-white">Submit for Weekly Audit</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Upload both <span class="font-mono text-slate-300">Include</span> and <span class="font-mono text-slate-300">Exclude</span> folders under <span class="font-mono text-slate-300">Your Name / WEEK X / Jurisdiction</span> on or before Tuesday for Wednesday audit review.
+            </p>
+          </div>
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 04</div>
+            <h3 class="font-display font-bold text-base text-white">OSD Batching</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Once audit items are cleared before Friday and all Westlaw/medical pages are physically removed, transfer only verified <span class="font-mono text-slate-300">INCLUDE</span> PDFs into <span class="font-mono text-slate-300">Ready_for_Batching &gt; Briefs</span>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 3: Kentucky -->
+        <div id="contentKy" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 hidden">
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 01</div>
+            <h3 class="font-display font-bold text-base text-white">Choose Court &amp; Month</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Select the <strong>Kentucky — C-Track</strong> workspace, pick <strong>KYCOA</strong> or <strong>KYSUP</strong>, choose your target month, and select your Intern Name.</p>
+          </div>
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 02</div>
+            <h3 class="font-display font-bold text-base text-white">Query C-Track API</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Click <strong>Start Scan</strong> to fetch dockets directly from Kentucky's public appellate API while filtering out orders and non-collectible motions.</p>
+          </div>
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 03</div>
+            <h3 class="font-display font-bold text-base text-white">Download &amp; Export</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Save briefs with standardized SOP naming (<span class="font-mono text-slate-300">KYCOA_YYYY-CA-NNNN_Role.pdf</span>) and generate your formatted Excel assignment tracker.</p>
+          </div>
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 04</div>
+            <h3 class="font-display font-bold text-base text-white">Run Auto-Process</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Switch to <strong>BPM Auto-Process</strong>, select your downloaded month folder via <strong>Browse...</strong>, and verify Lexis duplicates and appendix pages automatically.</p>
+          </div>
+        </div>
+
+        <!-- Panel 4: New York -->
+        <div id="contentNy" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 hidden">
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 01</div>
+            <h3 class="font-display font-bold text-base text-white">Select Motion Date</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">In the <strong>New York — AD2</strong> workspace, select your target Appellate Division Second Department handdown date.</p>
+          </div>
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 02</div>
+            <h3 class="font-display font-bold text-base text-white">Launch NYSCEF Scan</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Click <strong>Start Scanning NY</strong>. The automated browser resolves County Code 96 dockets and downloads collectible appellate briefs.</p>
+          </div>
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 03</div>
+            <h3 class="font-display font-bold text-base text-white">Human Security Handoff</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">If NYSCEF requests verification, Microsoft Edge surfaces cleanly for manual completion and resumes scanning without losing progress.</p>
+          </div>
+          <div class="surface-card rounded-2xl p-6 space-y-3 min-w-0">
+            <div class="font-mono text-xs text-sky-400 font-semibold">STEP 04</div>
+            <h3 class="font-display font-bold text-base text-white">Run Auto-Process</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Open <strong>BPM Auto-Process</strong>, select your downloaded NY folder via <strong>Browse...</strong>, and perform live NY Lexis Advance brief verification.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official PDF Reference Manuals & Editorial Compliance Matrix -->
+    <section id="pdf-guides" class="py-20 border-t border-white/[0.06]">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <div class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">Documentation</div>
+          <h2 class="font-display font-bold fluid-h2 text-white mb-3">Printable PDF Job Aids &amp; Audit Rules</h2>
+          <p class="text-slate-400 text-sm sm:text-[15px]">
+            Downloadable reference manuals bundled inside the desktop app and available directly below for team onboarding.
+          </p>
+        </div>
+
+        <!-- 2 Clean Executive PDF Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-16">
+          <a href="BPM_App_Quick_Start_Guide.pdf" target="_blank" rel="noopener"
+             class="surface-card surface-card-hover rounded-2xl p-7 flex items-start gap-5 min-w-0 group">
+            <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-400 flex-shrink-0">
+              <i data-lucide="file-check-2" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0 flex-grow">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <h3 class="font-display font-bold text-lg text-white group-hover:text-sky-300 transition-colors">Application Quick-Start Guide</h3>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white/[0.05] text-slate-300 border border-white/[0.08] flex-shrink-0">PDF · 2 Pages</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                Step-by-step setup for the BPM Auto-Process tab, dedicated Chrome Lexis sign-in, nested folder flattening, and clearing <span class="font-mono text-slate-300">NEEDS_REVIEW</span> items.
+              </p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400">
+                <span>Open PDF Manual</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </span>
+            </div>
+          </a>
+
+          <a href="BPM_Team_Complete_Guide.pdf" target="_blank" rel="noopener"
+             class="surface-card surface-card-hover rounded-2xl p-7 flex items-start gap-5 min-w-0 group">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-400/20 flex items-center justify-center text-blue-400 flex-shrink-0">
+              <i data-lucide="book-text" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0 flex-grow">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <h3 class="font-display font-bold text-lg text-white group-hover:text-sky-300 transition-colors">BPM Master Rules &amp; Audit Reference</h3>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white/[0.05] text-slate-300 border border-white/[0.08] flex-shrink-0">PDF · 4 Pages</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                Consolidated editorial rules covering Whole-Document Exclude vs. Appendix Page Deletion, Lexis citation naming, consolidated appeals, and cover metadata sticky notes.
+              </p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400">
+                <span>Open PDF Manual</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 6-Point Editorial Compliance Matrix (Uniform Monochrome + Sky Iconography) -->
+        <div id="standards" class="surface-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 mb-6 border-b border-white/[0.07]">
+            <div>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-white">Editorial Audit Compliance Summary</h3>
+              <p class="text-xs text-slate-400 mt-1">Core quality rules enforced automatically by BPM Auto-Process v2.3.2</p>
+            </div>
+            <span class="px-3 py-1 rounded-md text-[11px] font-mono bg-sky-500/10 text-sky-300 border border-sky-400/20 self-start sm:self-auto">BPM Job Aid Aligned</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-xs">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 font-display font-semibold text-sm text-white">
+                <i data-lucide="quote" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+                <span>DupLA Reporter Citation (Not URL)</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed">Append the official Lexis Reporter Citation (e.g. <span class="font-mono text-slate-200">_DupLA - 2024 KY APP. CT. BRIEFS LEXIS 512.pdf</span>), never a web URL. Searching that citation opens the exact brief on Lexis Advance.</p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 font-display font-semibold text-sm text-white">
+                <i data-lucide="sticky-note" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+                <span>KYCOA -MR &amp; -ME Cover Suffixes</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed"><span class="font-mono text-slate-200">-MR</span> (Regular) and <span class="font-mono text-slate-200">-ME</span> (Expedited) never go in filenames. Add a Page 1 sticky note (<span class="font-mono text-slate-200">CASE NO. YYYY-CA-NNNN-MR/ME</span>) only when omitted from the cover page.</p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 font-display font-semibold text-sm text-white">
+                <i data-lucide="layers" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+                <span>Consolidated Appeals</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed">When multiple docket numbers share an identical brief, include only one primary copy and exclude companion copies as consolidated appeal duplicates.</p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 font-display font-semibold text-sm text-white">
+                <i data-lucide="scissors" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+                <span>Westlaw &amp; Clinical Records</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed">Delete competitor Westlaw printouts and all medical, hospital, nursing, counseling, or injury-photo pages in the appendix while retaining LexisNexis printouts, CVs, and depositions.</p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 font-display font-semibold text-sm text-white">
+                <i data-lucide="map-pin" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+                <span>Residential Address Rule</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed">A house/block number + street name inside the main brief narrative requires Whole-Document Exclusion. Street names alone or addresses inside the appendix remain collectible.</p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 font-display font-semibold text-sm text-white">
+                <i data-lucide="calendar-check" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+                <span>Document Date Hierarchy</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed">Dates on the cover filing stamp, Certificate of Service, or brief conclusion are all valid. Add a <span class="font-mono text-slate-200">DOCUMENT DATE:</span> sticky note only if absent from all three.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local Browser Utility: Lexis .RTF Docket & Citation Parser -->
+    <section id="rtf-tool" class="py-20 border-t border-white/[0.06] bg-[#080c16]/60">
+      <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <div class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">Browser Utility · Zero Server Upload</div>
+          <h2 class="font-display font-bold fluid-h2 text-white mb-2">Lexis .RTF Docket &amp; Citation Parser</h2>
+          <p class="text-slate-400 text-sm">
+            Drop exported Lexis Advance <span class="font-mono text-slate-300">.rtf</span> result lists below to extract deduplicated docket numbers and <span class="font-mono text-slate-300">BRIEFS LEXIS</span> citations directly in browser memory.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <label for="rtfInput" id="rtfDropZone"
+                 class="flex flex-col items-center justify-center p-8 rounded-xl border border-dashed border-slate-700 hover:border-sky-400/60 bg-[#060911]/70 cursor-pointer text-center transition-colors">
+            <div class="w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-400 mb-3">
+              <i data-lucide="upload" class="w-5 h-5"></i>
+            </div>
+            <span class="font-display font-semibold text-sm text-white">Select or drop Lexis .RTF file(s)</span>
+            <span class="text-xs text-slate-500 mt-1">Supports multiple files · Parsed locally in your browser</span>
+            <input id="rtfInput" type="file" accept=".rtf,.txt" multiple class="hidden">
+          </label>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="space-y-2 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-slate-300">Unique Dockets (<span id="docketCount" class="font-mono text-sky-400">0</span>)</span>
+                <div class="flex gap-2">
+                  <button onclick="copyRtfBox('docketOut', this)" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition-colors">Copy</button>
+                  <button onclick="downloadRtfTxt('docketOut', 'extracted_dockets.txt')" class="px-2.5 py-1 rounded-md bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/25 text-xs text-sky-300 transition-colors">Export .txt</button>
+                </div>
+              </div>
+              <textarea id="docketOut" rows="6" readonly placeholder="No dockets extracted yet..."
+                        class="w-full p-3.5 rounded-xl bg-[#060911] border border-white/[0.07] font-mono text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none custom-scrollbar"></textarea>
+            </div>
+
+            <div class="space-y-2 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-slate-300">Lexis Citations (<span id="citeCount" class="font-mono text-sky-400">0</span>)</span>
+                <div class="flex gap-2">
+                  <button onclick="copyRtfBox('citeOut', this)" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition-colors">Copy</button>
+                  <button onclick="clearRtfBoxes()" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-xs text-slate-400 transition-colors">Clear</button>
+                </div>
+              </div>
+              <textarea id="citeOut" rows="6" readonly placeholder="No citations extracted yet..."
+                        class="w-full p-3.5 rounded-xl bg-[#060911] border border-white/[0.07] font-mono text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none custom-scrollbar"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section id="faq" class="py-20 border-t border-white/[0.06]">
+      <div class="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <div class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-2">Support</div>
+          <h2 class="font-display font-bold fluid-h2 text-white">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-3">
+          <div class="surface-card rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(1)" class="w-full p-5 text-left font-display font-semibold text-sm text-white flex justify-between items-center gap-4 min-h-[52px]">
+              <span>Why does the app open a separate Chrome window for Lexis Advance?</span>
+              <i data-lucide="chevron-down" id="faqIcon1" class="w-4 h-4 text-slate-400 flex-shrink-0 transition-transform"></i>
+            </button>
+            <div id="faqBody1" class="px-5 pb-5 text-xs text-slate-400 leading-relaxed hidden">
+              Standard Chrome windows lock remote automation to protect personal tabs. Clicking <strong>1. Open Lexis Browser</strong> launches an isolated scanner profile on Port 9222. Once you sign in to Lexis Advance there, your session stays saved for future batches — simply leave that window open (or minimized) during processing.
+            </div>
+          </div>
+
+          <div class="surface-card rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(2)" class="w-full p-5 text-left font-display font-semibold text-sm text-white flex justify-between items-center gap-4 min-h-[52px]">
+              <span>Do DupLA filenames use a web link or the Lexis Citation?</span>
+              <i data-lucide="chevron-down" id="faqIcon2" class="w-4 h-4 text-slate-400 flex-shrink-0 transition-transform"></i>
+            </button>
+            <div id="faqBody2" class="px-5 pb-5 text-xs text-slate-400 leading-relaxed hidden">
+              Always the <strong>Lexis Reporter Citation</strong> (e.g. <span class="font-mono text-slate-200">2024 KY APP. CT. BRIEFS LEXIS 512</span>), never an <span class="font-mono text-slate-200">https://</span> link. Windows prohibits slashes in filenames, and searching the Reporter Citation on Lexis Advance opens the exact document directly.
+            </div>
+          </div>
+
+          <div class="surface-card rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(3)" class="w-full p-5 text-left font-display font-semibold text-sm text-white flex justify-between items-center gap-4 min-h-[52px]">
+              <span>Can it process nested teammate folders or rework previously labeled files?</span>
+              <i data-lucide="chevron-down" id="faqIcon3" class="w-4 h-4 text-slate-400 flex-shrink-0 transition-transform"></i>
+            </button>
+            <div id="faqBody3" class="px-5 pb-5 text-xs text-slate-400 leading-relaxed hidden">
+              Yes. In <strong>Safe Copy</strong> mode, the processor scans all nested subfolders, removes outdated suffixes and legacy sticky notes when re-evaluating, auto-detects the jurisdiction per PDF, and writes a clean <span class="font-mono text-slate-200">INCLUDED/</span> and <span class="font-mono text-slate-200">EXCLUDED/</span> output directory.
+            </div>
+          </div>
+
+          <div class="surface-card rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(4)" class="w-full p-5 text-left font-display font-semibold text-sm text-white flex justify-between items-center gap-4 min-h-[52px]">
+              <span>How should Kentucky -ME (Expedited) dockets be handled?</span>
+              <i data-lucide="chevron-down" id="faqIcon4" class="w-4 h-4 text-slate-400 flex-shrink-0 transition-transform"></i>
+            </button>
+            <div id="faqBody4" class="px-5 pb-5 text-xs text-slate-400 leading-relaxed hidden">
+              <span class="font-mono text-slate-200">-ME</span> denotes <em>Matter of Right — Expedited</em>. If <span class="font-mono text-slate-200">-ME</span> is already printed on the brief cover, no comment is required. If missing on the cover and classified as Expedited on C-Track, the app adds <span class="font-mono text-slate-200">CASE NO. YYYY-CA-NNNN-ME</span> on Page 1 while keeping the filename clean. Always verify expedited family dockets for Adoption, TPR, or unredacted minor names.
+            </div>
+          </div>
+
+          <div class="surface-card rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(5)" class="w-full p-5 text-left font-display font-semibold text-sm text-white flex justify-between items-center gap-4 min-h-[52px]">
+              <span>Why does Windows SmartScreen prompt on first launch?</span>
+              <i data-lucide="chevron-down" id="faqIcon5" class="w-4 h-4 text-slate-400 flex-shrink-0 transition-transform"></i>
+            </button>
+            <div id="faqBody5" class="px-5 pb-5 text-xs text-slate-400 leading-relaxed hidden">
+              Internal standalone executables without a commercial EV certificate display a one-time SmartScreen prompt. Click <strong>More info</strong> and select <strong>Run anyway</strong>; Windows will trust the binary thereafter.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Enterprise Footer with real app_icon.png -->
+  <footer class="border-t border-white/[0.07] bg-[#04060c] py-10 text-xs text-slate-500">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="app_icon.png" alt="BPM Court Scanner" class="w-7 h-7 rounded-[7px]">
+        <div>
+          <div class="font-display font-semibold text-slate-200 text-[13px]">BPM Court Scanner <span class="font-mono text-[11px] text-slate-500 ml-1">v2.3.2</span></div>
+          <div class="text-slate-500">Architected &amp; Engineered by <span class="text-slate-300 font-medium">John Edward Bearneza</span> · © 2026</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6 text-slate-400">
+        <a href="#guide" class="hover:text-white transition-colors">Workflow Guide</a>
+        <a href="#pdf-guides" class="hover:text-white transition-colors">PDF Manuals</a>
+        <a href="#rtf-tool" class="hover:text-white transition-colors">RTF Parser</a>
+        <a href="https://github.com/QWARDZ/BPM-Court-Scanner/releases/latest/download/BPM_Court_Scanner.exe" class="text-sky-400 hover:text-sky-300 font-medium transition-colors">Download v2.3.2</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    function switchGuide(tab) {
+      const tabs = ['proc', 'post', 'ky', 'ny'];
+      const mapCap = { proc: 'Proc', post: 'Post', ky: 'Ky', ny: 'Ny' };
+      tabs.forEach(t => {
+        const btn = document.getElementById('btnTab' + mapCap[t]);
+        const panel = document.getElementById('content' + mapCap[t]);
+        if (t === tab) {
+          btn.className = "px-4 py-2.5 min-h-[42px] rounded-lg font-medium text-xs sm:text-[13px] bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-sm flex items-center justify-center gap-2 transition-all";
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = "px-4 py-2.5 min-h-[42px] rounded-lg font-medium text-xs sm:text-[13px] text-slate-400 hover:text-white flex items-center justify-center gap-2 transition-all";
+          panel.classList.add('hidden');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function toggleFaq(num) {
+      const body = document.getElementById('faqBody' + num);
+      const icon = document.getElementById('faqIcon' + num);
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function stripRtfToText(rtf) {
+      return rtf
+        .replace(/\\'([0-9a-fA-F]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+        .replace(/\\par\b|\\line\b|\\row\b/g, '\n')
+        .replace(/\\tab\b/g, ' ')
+        .replace(/\{\\(?:fonttbl|colortbl|stylesheet|info|pict)[^{}]*(?:\{[^{}]*\}[^{}]*)*\}/g, ' ')
+        .replace(/\\[a-zA-Z]+-?\d*\s?/g, ' ')
+        .replace(/[{}]/g, ' ')
+        .replace(/[ \t]+/g, ' ');
+    }
+
+    function extractFromRtfText(allText) {
+      const docketSet = new Set();
+      const citeSet = new Set();
+
+      const docketPatterns = [
+        /\b20\d{2}-(?:CA|SC)-?\d{4,6}(?:-(?:MR|ME))?\b/gi,
+        /\b20\d{2}-\d{4,6}\b/g,
+        /\b20\d{2}-P-\d{4}\b/gi,
+        /\b[1-6]D\d{2,4}-\d{3,5}\b/gi,
+        /\bA\d{2}A\d{4}\b|\bS\d{2}[A-Z]\d{4}\b/g,
+        /\b[AS]\d{6}\b/g,
+        /\b[1-5]-\d{2}-\d{4}\b/g,
+        /\b(?:WD|ED|SD|SC)\d{5,6}\b/g,
+        /\b(?:No\.|Case\s+No\.|Docket\s+No\.)\s*[:#]?\s*([A-Z0-9][A-Z0-9.,-]{4,18})\b/gi
+      ];
+
+      for (const rx of docketPatterns) {
+        let m;
+        while ((m = rx.exec(allText)) !== null) {
+          const raw = (m[1] || m[0]).trim().replace(/[.,;:]+$/, '');
+          if (/\d{3,}/.test(raw) && !/^(?:19|20)\d{2}$/.test(raw)) {
+            docketSet.add(raw.toUpperCase());
+          }
+        }
+      }
+
+      const citeRx = /\b(?:19|20)\d{2}\s+[A-Z0-9.\s]{2,35}?\bBRIEFS\s+LEXIS\s+\d+\b/gi;
+      let cm;
+      while ((cm = citeRx.exec(allText)) !== null) {
+        citeSet.add(cm[0].replace(/\s+/g, ' ').trim().toUpperCase());
+      }
+
+      const dockets = Array.from(docketSet).sort();
+      const cites = Array.from(citeSet).sort();
+      document.getElementById('docketOut').value = dockets.join('\n');
+      document.getElementById('citeOut').value = cites.join('\n');
+      document.getElementById('docketCount').textContent = dockets.length;
+      document.getElementById('citeCount').textContent = cites.length;
+    }
+
+    async function handleRtfFiles(files) {
+      if (!files || !files.length) return;
+      let combined = '';
+      for (const f of files) {
+        const raw = await f.text();
+        combined += '\n' + stripRtfToText(raw);
+      }
+      extractFromRtfText(combined);
+    }
+
+    const rtfInput = document.getElementById('rtfInput');
+    const rtfDrop = document.getElementById('rtfDropZone');
+    rtfInput.addEventListener('change', e => handleRtfFiles(e.target.files));
+    rtfDrop.addEventListener('dragover', e => { e.preventDefault(); rtfDrop.classList.add('border-sky-400'); });
+    rtfDrop.addEventListener('dragleave', () => rtfDrop.classList.remove('border-sky-400'));
+    rtfDrop.addEventListener('drop', e => {
+      e.preventDefault();
+      rtfDrop.classList.remove('border-sky-400');
+      handleRtfFiles(e.dataTransfer.files);
+    });
+
+    function copyRtfBox(id, btn) {
+      const el = document.getElementById(id);
+      if (!el.value) return;
+      navigator.clipboard.writeText(el.value);
+      if (btn) {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      }
+    }
+
+    function downloadRtfTxt(id, filename) {
+      const val = document.getElementById(id).value;
+      if (!val) return;
+      const blob = new Blob([val + '\n'], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function clearRtfBoxes() {
+      document.getElementById('docketOut').value = '';
+      document.getElementById('citeOut').value = '';
+      document.getElementById('docketCount').textContent = '0';
+      document.getElementById('citeCount').textContent = '0';
+      rtfInput.value = '';
+    }
+  </script>
+</body>
+</html>
