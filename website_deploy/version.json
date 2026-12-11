@@ -1,0 +1,17 @@
+{
+  "service_online": true,
+  "latest_version": "2.3.3",
+  "min_supported_version": "2.3.3",
+  "release_url": "https://github.com/QWARDZ/BPM-Court-Scanner/releases/latest/download/BPM_Court_Scanner.exe",
+  "notice": "Version 2.3.3 released: Fixed Ohio Excel Export & Copy Tracker for ALL assigned years (2007–2026) and 'All 4 Counties', hardened clipboard & Explorer fallback across OH/KY/NY/Auto-Process, and added OpenXML sanitization.",
+  "changelog": [
+    "Universal Excel Export & Copy Fix (v2.3.3): Ohio Tracker now auto-discovers ALL collected years (2007–2026) and 'All 4 Counties' checkpoints; hardened clipboard copy (Win32 lock fallback + confirmation) and File Explorer fallback (for Excel Online PCs) across OH, KY, NY, Auto-Process, and Logs; added OpenXML control-char sanitization",
+    "Ohio 2nd District Full BPM Filings (v2.3.2): Added Petition for Review/Rehearing/Writ of Mandamus/Certiorari/Habeas Corpus and Motion for Rehearing/Review/Reconsideration while keeping Show Cause Orders, Entries, Oppositions, and procedural motions strictly excluded",
+    "Startup Stability Hotfix (v2.3.1): Eliminated 'No module named greenlet._greenlet' startup crash on Windows Defender / Downloads launches via lazy Playwright loading and resilient PEP-451 C-extension recovery",
+    "Ohio 2nd District (OHCOA) Brief Collector & Excel Tracker: Supreme Court Opinion harvester, 4-county Case No. converter (Champaign, Clark, Darke CourtVIEW & Montgomery PRO v3), persistent Chrome (:9222) Brief-Only PDF downloader (OHCoa_<Case#>_<BriefType>.pdf), and styled .xlsx tracker with colored county subtotal bars",
+    "Centralized Collected Hub & Clean Upload Exporter: Manage all downloaded court batches in one view with live processed status, 1-click Auto-Process handoff, and 'Export Clean Upload Folder' (INCLUDED/ + EXCLUDED/ only)",
+    "Dedicated BPM_AI Engine & AI_REVIEW/ Scan Folder (<1ms, 100% offline): Routes AI-flagged Graphic Description (-grapdes), Juvenile, and Non-BPM filings into AI_REVIEW/ with dedicated AI Review filter card & 1-click Quick Review triage",
+    "15x Faster Deadlock-Free WinRT OCR + Built-in Quick Review ([A] Approve, [D] Delete Page, [E] Exclude) + Auto-Retry on Wi-Fi / VPN drops"
+  ],
+  "system_message": "Service is currently undergoing scheduled maintenance. Please contact the administrator (John Edward Bearneza)."
+}
