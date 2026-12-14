@@ -1,0 +1,17 @@
+{
+  "service_online": true,
+  "latest_version": "2.3.4",
+  "min_supported_version": "2.3.4",
+  "release_url": "https://github.com/QWARDZ/BPM-Court-Scanner/releases/latest/download/BPM_Court_Scanner.exe",
+  "notice": "Version 2.3.4 released: Champaign CourtVIEW v1.57.03 React & collapsed Docket accordion fix, VPN ERR_CONNECTION_CLOSED false-NOT_FOUND guard, stricter Response-to-Motion exclusion, and Zero-Clip Responsive UI across 100%-150% DPI.",
+  "changelog": [
+    "Champaign CourtVIEW v1.57.03 Upgrade Fix (v2.3.4): Updated Champaign entry URL (/eservices/), React reCAPTCHA unlock gate, and automatic expansion of the collapsed 'Docket Information' accordion so brief PDFs download cleanly",
+    "Responsive Zero-Clip UI Across 100%-150% DPI (v2.3.4): Dynamic child-resize reflow in ResponsiveFlowBar, natural DPI column reflow in ResponsiveCardGrid, ScrollableFrame in Auto-Process, and post-map startup layout settle across all 5 tabs",
+    "Network Drop & Classifier Accuracy Guards (v2.3.4): Chrome ERR_CONNECTION_CLOSED / VPN drops now mark retryable ERROR instead of false NOT_FOUND; excludes multi-word 'Response to ... Motion for Reconsideration' oppositions",
+    "Universal Excel Export & Copy Fix (v2.3.3): Ohio Tracker auto-discovers ALL collected years (2007–2026) and 'All 4 Counties' checkpoints; hardened clipboard copy (Win32 lock fallback) and Explorer reveal (Excel Online PCs) across all tabs",
+    "Ohio 2nd District Full BPM Filings (v2.3.2): Added Petition for Review/Rehearing/Writ of Mandamus/Certiorari/Habeas Corpus and Motion for Rehearing/Review/Reconsideration while strictly excluding Show Cause Orders and non-BPM motions",
+    "Startup Stability Hotfix (v2.3.1): Eliminated 'No module named greenlet._greenlet' Windows Defender startup crash via lazy Playwright loading & PEP-451 recovery",
+    "Centralized Collected Hub, Offline BPM_AI Engine (<1ms), 15x WinRT OCR & Built-in Quick Review ([A] Approve, [D] Delete Page, [E] Exclude)"
+  ],
+  "system_message": "Service is currently undergoing scheduled maintenance. Please contact the administrator (John Edward Bearneza)."
+}
