@@ -1,0 +1,22 @@
+{
+  "service_online": true,
+  "latest_version": "2.3.5",
+  "min_supported_version": "2.3.5",
+  "release_url": "https://github.com/QWARDZ/BPM-Court-Scanner/releases/latest/download/BPM_Court_Scanner.exe",
+  "notice": "Version 2.3.5 released: Native Adobe Acrobat Comments, QA Audit Privacy/Cover/Appendix Guards, Team Dup-Checking Excel Filter, Ohio 1990–2026 & Job Aid YYYY-CA-N Naming, Ohio DOCUMENT DATE Auto-Comment, and Corporate Auto-Updater.",
+  "changelog": [
+    "Native Adobe Acrobat Comments (v2.3.5): Strips PDF/A read-only locks and injects native Adobe Acrobat speech-bubble Comments with your Windows corporate username so metadata corrections are immediately visible to auditors",
+    "Ohio 2nd District 1990–2026 & Job Aid Naming (v2.3.5): Expanded Year Decided dropdown to 1990–2026, added multi-year CourtVIEW fallback search for bare case numbers (e.g. Darke 1680 -> 06CA01680), fixed Reply/Opening Brief disambiguation, and enforced official YYYY-CA-N naming across both PDF filenames and Excel Tracker",
+    "QA Audit Privacy, Cover & Appendix Guards (v2.3.5): Catches civil & ALL-CAPS minor names ('Parent and Next Friend', '<NAME>, A MINOR', possessive child names), missing cover pages, appendix PSI/GAL minor records, and appendix personal residential addresses while allowing non-confidential loan/inmate IDs",
+    "Team Dup-Check Excel Filter & Ohio Date Bridge (v2.3.5): Optional Team Dup-Check (.xlsx/.csv/.txt) filter in Auto-Process skips dockets processed by teammates; auto-stamps DOCUMENT DATE on undated Ohio briefs from Ohio Collector checkpoints + adds Ohio JC/AD/JV juvenile guards",
+    "Corporate Auto-Updater Hardening (v2.3.5): Added Windows curl.exe corporate proxy/SSL fallback, Defender/EDR rename retries, clean restart environment, and 1-click update flow",
+    "Champaign CourtVIEW v1.57.03 Upgrade Fix (v2.3.4): Updated Champaign entry URL (/eservices/), React reCAPTCHA unlock gate, and automatic expansion of the collapsed 'Docket Information' accordion so brief PDFs download cleanly",
+    "Responsive Zero-Clip UI Across 100%-150% DPI (v2.3.4): Dynamic child-resize reflow in ResponsiveFlowBar, natural DPI column reflow in ResponsiveCardGrid, ScrollableFrame in Auto-Process, and post-map startup layout settle across all 5 tabs",
+    "Network Drop & Classifier Accuracy Guards (v2.3.4): Chrome ERR_CONNECTION_CLOSED / VPN drops now mark retryable ERROR instead of false NOT_FOUND; excludes multi-word 'Response to ... Motion for Reconsideration' oppositions",
+    "Universal Excel Export & Copy Fix (v2.3.3): Ohio Tracker auto-discovers ALL collected years (2007–2026) and 'All 4 Counties' checkpoints; hardened clipboard copy (Win32 lock fallback) and Explorer reveal (Excel Online PCs) across all tabs",
+    "Ohio 2nd District Full BPM Filings (v2.3.2): Added Petition for Review/Rehearing/Writ of Mandamus/Certiorari/Habeas Corpus and Motion for Rehearing/Review/Reconsideration while strictly excluding Show Cause Orders and non-BPM motions",
+    "Startup Stability Hotfix (v2.3.1): Eliminated 'No module named greenlet._greenlet' Windows Defender startup crash via lazy Playwright loading & PEP-451 recovery",
+    "Centralized Collected Hub, Offline BPM_AI Engine (<1ms), 15x WinRT OCR & Built-in Quick Review ([A] Approve, [D] Delete Page, [E] Exclude)"
+  ],
+  "system_message": "Service is currently undergoing scheduled maintenance. Please contact the administrator (John Edward Bearneza)."
+}
